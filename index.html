@@ -163,6 +163,21 @@ body{margin:0;background:var(--ink);color:var(--paper);font-family:Arial,Helveti
     section{padding:70px 0}
     footer{flex-direction:column;align-items:flex-start}
     }
+    .ticker-track a {
+  display: inline-block;
+  padding: 0 26px;
+  color: #111;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 1000;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ticker-track a:hover {
+  text-decoration: underline;
+}
 </style>
 </head>
 <body>
@@ -181,12 +196,23 @@ body{margin:0;background:var(--ink);color:var(--paper);font-family:Arial,Helveti
   </div>
 </section>
 
-<div class="ticker" aria-hidden="true">
+
+<div class="ticker">
   <div class="ticker-track">
-    <span>SCULPTING</span><span>RAZOR LINE-UPS</span><span>SKIN FADES</span><span>BEARD SHAPING</span><span>I COME TO YOU</span>
-    <span>SCULPTING</span><span>RAZOR LINE-UPS</span><span>SKIN FADES</span><span>BEARD SHAPING</span></span><span>I COME TO YOU</span>
+    <a href="#booking" data-book-service="classic">SCULPTING</a>
+    <a href="#booking" data-book-service="classic">RAZOR LINE-UPS</a>
+    <a href="#booking" data-book-service="classic">SKIN FADES</a>
+    <a href="#booking" data-book-service="combo">BEARD SHAPING</a>
+    <a href="#booking" data-book-service="">I COME TO YOU</a>
+
+    <a href="#booking" data-book-service="classic">SCULPTING</a>
+    <a href="#booking" data-book-service="classic">RAZOR LINE-UPS</a>
+    <a href="#booking" data-book-service="classic">SKIN FADES</a>
+    <a href="#booking" data-book-service="combo">BEARD SHAPING</a>
+    <a href="#booking" data-book-service="">I COME TO YOU</a>
   </div>
 </div>
+
 
 
 <section class="services" id="services">
@@ -599,8 +625,37 @@ if (bookingError) {
 
   // Keep other open tabs honest: if someone books elsewhere, re-check this one.
   
-  renderServices();
-  go(1);
+  
+renderServices();
+go(1);
+
+// Make the moving ticker words clickable
+document.querySelectorAll("[data-book-service]").forEach(function (link) {
+  link.addEventListener("click", function () {
+    var serviceKey = link.getAttribute("data-book-service");
+
+    if (!serviceKey) {
+      state = { service: null, date: null, start: null };
+      renderServices();
+      go(1);
+      return;
+    }
+
+    var selectedService = CONFIG.services.find(function (service) {
+      return service.key === serviceKey;
+    });
+
+    if (selectedService) {
+      state.service = selectedService;
+      state.date = null;
+      state.start = null;
+      renderServices();
+      renderDays();
+      go(2);
+    }
+  });
+});
+
 })();
 </script>
 </body>
